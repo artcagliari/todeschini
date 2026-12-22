@@ -1,5 +1,7 @@
 # Todeschini, site conceito
 
+No ar: https://todeschini-conceito.vercel.app
+
 Um fole de acordeão que vira porta e abre num closet. Vite + TypeScript + Three.js, sem framework.
 
 ```bash
@@ -30,4 +32,4 @@ npm run preview   # http://127.0.0.1:5151
 
 - Autorização da Todeschini para marca e fotos. Depois: tirar o `noindex` e o aviso do rodapé em `index.html`.
 - Origem das fotos em `FOTOS.md`; imagens geradas em `IMAGENS-GERADAS.md`.
-- `og:image` precisa do endereço completo quando houver domínio.
+- Se o domínio mudar, trocar `og:url` e `og:image` em `index.html`.
