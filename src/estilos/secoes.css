@@ -1,0 +1,113 @@
+/* Lançamentos */
+.lancamentos { background: var(--grafite); }
+.lancamentos__grade { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 1.8vw, 1.75rem); }
+.peca { grid-column: span 4; }
+.peca figure { display: flex; flex-direction: column; height: 100%; }
+.peca__foto { flex: 1; overflow: hidden; border-radius: 4px; min-height: 0; }
+.peca__foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--chega); }
+.peca:hover .peca__foto img { scale: 1.025; }
+.peca h3 { font-weight: 480; font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1.05; }
+.peca figcaption { display: grid; gap: 0.35rem; padding-top: 1rem; min-height: 6.6rem; align-content: start; }
+.peca p { max-width: 27em; color: var(--cinza); }
+.peca--lyra { grid-column: span 8; }
+.peca--lyra .peca__foto, .peca--galeria .peca__foto { aspect-ratio: auto; height: clamp(24rem, 48vw, 46rem); flex: none; }
+.peca--cover, .peca--quadra { grid-row: 2 / span 2; }
+.peca--cover .peca__foto, .peca--quadra .peca__foto { min-height: 34rem; }
+.peca--atria .peca__foto, .peca--tingidas .peca__foto { aspect-ratio: 1.45; flex: none; }
+.lancamentos .credito { margin-top: 2rem; }
+
+/* Como funciona: a linha é a dobra do fole aberto */
+.caminho__dobras { --alto: 3.4rem; counter-reset: dobra; display: grid; grid-template-columns: repeat(6, 1fr); }
+.caminho__dobras li { counter-increment: dobra; position: relative; padding: calc(var(--alto) + 1.9rem) 1.5rem 0 0; }
+.caminho__dobras li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--alto);
+  background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--linho) 50%, transparent calc(50% + 1px));
+  opacity: 0.75;
+}
+.caminho__dobras li:nth-child(even)::before { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--linho) 50%, transparent calc(50% + 1px)); }
+.caminho__dobras li::after { content: ''; position: absolute; left: 0; top: var(--alto); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--linho); box-shadow: 0 0 0 6px var(--carvao); }
+.caminho__dobras li:nth-child(even)::after { top: 0; }
+.caminho__dobras li:first-child::after { margin-left: 0; }
+.caminho__dobras h3 { font-weight: 480; font-size: clamp(1.4rem, 1.75vw, 1.8rem); line-height: 1.1; margin-bottom: 0.6rem; }
+.caminho__dobras p { color: var(--cinza); font-size: 1rem; }
+.caminho__pedido { margin-top: clamp(2.5rem, 5vw, 4rem); font-size: 1.125rem; }
+.caminho__pedido a { text-underline-offset: 0.25em; }
+
+/* Sustentabilidade */
+.sustenta { position: relative; z-index: 1; display: grid; align-items: center; min-height: min(100svh, 62rem); padding: 5rem var(--margem); background: var(--grafite); overflow: clip; }
+.sustenta__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.82) brightness(0.72); }
+.sustenta__cartao { display: grid; gap: 1.75rem; width: min(37rem, 100%); padding: clamp(1.5rem, 3vw, 2.75rem); }
+.sustenta__cartao h2 { font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.05; }
+.sustenta__cartao li { padding: 0.75rem 0; border-top: 1px solid var(--risco); }
+.sustenta__cartao strong { font-weight: 560; white-space: nowrap; }
+.sustenta dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.25rem; }
+.sustenta dl div { display: flex; flex-direction: column-reverse; }
+.sustenta dd { font: 420 1.6rem/1.15 var(--titulo); white-space: nowrap; }
+.sustenta dt { font-size: 0.875rem; color: rgb(233 228 218 / 0.78); }
+
+/* Garantia e dúvidas */
+.garantia { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(3rem, 7vw, 7.5rem); align-items: start; }
+.garantia h2 { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.garantia__duvidas h2 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1.1; }
+.garantia ol { margin-bottom: 1.5rem; }
+.garantia ol li { position: relative; display: grid; grid-template-columns: 8.2rem 1fr; gap: 1.25rem; padding: 1.35rem 0; }
+.garantia ol li::before, .garantia ol li::after { content: ''; position: absolute; inset: 0 auto auto 0; height: 1px; width: 100%; background: var(--risco); }
+.garantia ol li::after { width: var(--parte); height: 3px; background: linear-gradient(90deg, #7a4631, #b98563); }
+.garantia ol strong { font: 420 2.1rem/1 var(--titulo); letter-spacing: -0.02em; }
+.garantia h3 { font: 560 1.0625rem/1.35 var(--texto); }
+.garantia ol p { color: var(--cinza); }
+.garantia details { border-top: 1px solid var(--risco); }
+.garantia details:last-child { border-bottom: 1px solid var(--risco); }
+.garantia summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; font-size: 1.125rem; cursor: pointer; list-style: none; }
+.garantia summary::-webkit-details-marker { display: none; }
+.garantia summary::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.35rem; border: solid var(--linho); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s, translate 0.3s; }
+.garantia details[open] summary::after { rotate: 225deg; translate: 0 0.15rem; }
+.garantia details p { padding: 0 2rem 1.3rem 0; color: var(--cinza); }
+
+/* Rodapé */
+.rodape { position: relative; z-index: 1; background: var(--grafite); padding: clamp(3.5rem, 6vw, 5.5rem) var(--margem) 1.75rem; }
+.rodape__colunas { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; }
+.rodape address { margin: 1.4rem 0 1.6rem; color: var(--cinza); }
+.rodape__redes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.rodape__redes .redondo { width: 2.85rem; height: 2.85rem; }
+.rodape h2 { font: 500 1.35rem/1.2 var(--titulo); margin-bottom: 0.7rem; letter-spacing: 0; }
+.rodape nav li a { display: inline-block; padding: 0.32rem 0; color: var(--cinza); text-decoration: none; transition: color 0.2s; }
+.rodape nav li a:hover { color: var(--linho); text-decoration: underline; text-underline-offset: 0.3em; }
+.rodape nav p { margin-top: 0.8rem; color: var(--cinza); font-size: 0.875rem; }
+.rodape__aviso { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--risco); color: var(--cinza); font-size: 0.8125rem; }
+
+@media (max-width: 1120px) {
+  .caminho__dobras { grid-template-columns: repeat(3, 1fr); row-gap: 3rem; }
+  .garantia { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .lancamentos__grade { grid-template-columns: 1fr 1fr; }
+  .peca, .peca--lyra, .peca--galeria { grid-column: 1 / -1; }
+  .peca--cover, .peca--quadra { grid-column: span 1; grid-row: auto; }
+  .peca__foto, .peca--lyra .peca__foto, .peca--galeria .peca__foto { height: auto; aspect-ratio: 1.25; min-height: 0; flex: none; }
+  .peca--galeria .peca__foto { aspect-ratio: 0.86; }
+  .peca--cover .peca__foto, .peca--quadra .peca__foto { aspect-ratio: 0.66; min-height: 0; }
+  .peca figcaption { min-height: 0; }
+  /* No celular a dobra corre na vertical, ao lado do texto. */
+  .caminho__dobras { grid-template-columns: 1fr; row-gap: 0; }
+  .caminho__dobras li { padding: 0 0 2rem 3.6rem; }
+  .caminho__dobras li::before, .caminho__dobras li:nth-child(even)::before { inset: 0.8rem auto -0.8rem 0.4rem; width: 1.7rem; height: auto; }
+  .caminho__dobras li::before { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--linho) 50%, transparent calc(50% + 1px)); }
+  .caminho__dobras li:nth-child(even)::before { background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--linho) 50%, transparent calc(50% + 1px)); }
+  .caminho__dobras li::after, .caminho__dobras li:first-child::after { top: 0.8rem; left: 0.4rem; margin: -5.5px 0 0 -5.5px; }
+  .caminho__dobras li:nth-child(even)::after { top: 0.8rem; left: 2.1rem; }
+  .caminho__dobras li:last-child { padding-bottom: 0; }
+  .caminho__dobras li:last-child::before { display: none; }
+  .sustenta { padding: 0 0 3rem; min-height: 0; }
+  .sustenta__foto { position: static; height: auto; aspect-ratio: 1.3; }
+  .sustenta__cartao { width: auto; margin: -2.5rem var(--margem) 0; }
+  .sustenta__cartao strong { white-space: normal; }
+  .sustenta dl { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .garantia ol li { grid-template-columns: 6.4rem 1fr; gap: 0.9rem; }
+  .garantia ol strong { font-size: 1.7rem; }
+  .rodape__colunas { grid-template-columns: 1fr; gap: 2.25rem; }
+  .rodape nav li a { padding: 0.6rem 0; }
+}

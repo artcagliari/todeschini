@@ -1,0 +1,52 @@
+/* O 3D fica parado atrás; as seções opacas passam por cima. */
+.palco { position: fixed; inset: 0; z-index: 0; background: var(--carvao); }
+.palco__tela, .palco__reserva { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.palco__reserva { object-fit: cover; transition: opacity 0.8s; }
+.palco__tela { opacity: 0; transition: opacity 0.8s; }
+html.cena-pronta .palco__tela { opacity: 1; }
+html.cena-pronta .palco__reserva { opacity: 0; }
+html:not(.com-3d) .palco { display: none; }
+
+.trilho { position: relative; z-index: 1; }
+
+.abertura { position: relative; display: grid; align-items: end; min-height: 100svh; padding: var(--topo) var(--margem) clamp(2.5rem, 7vh, 5rem); }
+.abertura__texto { display: grid; gap: 1.6rem; justify-items: start; max-width: 38rem; }
+.abertura h1 { max-width: 5.4em; font-size: clamp(3.4rem, 8.1vw, 8.4rem); line-height: 0.9; letter-spacing: -0.035em; margin: 0 0 0.12em -0.04em; }
+.abertura p { max-width: 25em; font-size: 1.1875rem; line-height: 1.5; color: rgb(233 228 218 / 0.88); }
+
+.passo { display: flex; align-items: center; min-height: 120svh; padding: var(--topo) var(--margem); }
+.passo__cartao { display: grid; gap: 0.9rem; justify-items: start; width: min(23rem, 100%); padding: 1.9rem; }
+.passo__ano { font: 380 clamp(3.6rem, 6.4vw, 6rem)/0.86 var(--titulo); letter-spacing: -0.04em; margin-left: -0.04em; }
+.passo__cartao h2 { font-size: 1.8rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+.passo--dentro { align-items: flex-end; min-height: 135svh; padding-bottom: 5svh; }
+
+@media (max-width: 1120px) and (min-width: 861px) { .passo__cartao { width: 19rem; padding: 1.5rem; } }
+
+/* Sem 3D na página: a imagem inteira em cima e o texto embaixo, nunca um sobre o outro. */
+html:not(.com-3d) .trilho { background: var(--carvao); }
+.quadro { width: 100%; height: auto; border-radius: 18px; }
+html:not(.com-3d) .abertura { display: block; min-height: 0; padding-top: var(--topo); }
+html:not(.com-3d) .abertura__texto { max-width: none; padding-top: 1.75rem; }
+html:not(.com-3d) .passo { display: grid; gap: 1.5rem; min-height: 0; padding: 2.75rem var(--margem); }
+html:not(.com-3d) .passo__cartao { width: auto; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(.com-3d) .passo__cartao small { margin-top: 0.4rem; }
+
+@media (max-width: 860px) {
+  html:not(.com-3d) .abertura { padding-inline: 0; padding-bottom: 2.5rem; }
+  html:not(.com-3d) .abertura .quadro { border-radius: 0; max-height: 52svh; object-fit: cover; }
+  html:not(.com-3d) .abertura__texto { padding-inline: var(--margem); gap: 1.15rem; }
+  .abertura h1 { max-width: none; font-size: clamp(2.9rem, 14.2vw, 5rem); }
+  .abertura p { font-size: 1.0625rem; }
+}
+@media (min-width: 861px) {
+  html:not(.com-3d) .abertura, html:not(.com-3d) .passo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
+  html:not(.com-3d) .abertura .quadro { order: 2; }
+  html:not(.com-3d) .abertura h1 { font-size: clamp(3.4rem, 6.6vw, 7rem); }
+  html:not(.com-3d) .passo:nth-of-type(even) .quadro { order: 2; }
+}
+html.na-gaveta .trilho { cursor: pointer; }
+
+/* Links do menu param com o painel inteiro na tela e o 3D já em movimento. */
+html.com-3d #cores { scroll-margin-top: calc(var(--topo) * -1 - 25svh); }
+html.com-3d #contato { scroll-margin-top: calc(var(--topo) * -1 - 45svh); }
+@media (min-width: 861px) and (max-width: 1120px) { html.com-3d .abertura p { max-width: 17em; } }

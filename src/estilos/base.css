@@ -1,0 +1,166 @@
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource-variable/geist/index.css';
+
+:root {
+  --carvao: #0d1012;
+  --grafite: #13181b;
+  --ardosia: #1b2126;
+  --nogueira: #5b3426;
+  --linho: #e9e4da;
+  --cinza: #a9acab;
+  --risco: rgb(233 228 218 / 0.16);
+  --vermelho: #ea0000;
+  --titulo: 'Bodoni Moda Variable', 'Bodoni 72', Didot, serif;
+  --texto: 'Geist Variable', system-ui, sans-serif;
+  --margem: clamp(1.25rem, 4.6vw, 5rem);
+  --topo: 4.75rem;
+  --chega: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--carvao);
+  color: var(--linho);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--topo);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+figure, fieldset, dl, dd { margin: 0; padding: 0; border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+address { font-style: normal; }
+small, .credito { color: var(--cinza); font-size: 0.8125rem; line-height: 1.45; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 420; font-optical-sizing: auto; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 2px solid var(--linho); outline-offset: 4px; border-radius: 4px; }
+main:focus { outline: none; }
+::selection { background: var(--nogueira); color: #fff; }
+
+.icone { width: 1.2em; height: 1.2em; flex: none; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.so-definicoes { position: absolute; }
+
+.pular {
+  position: fixed;
+  z-index: 60;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--linho);
+  color: var(--carvao);
+  border-radius: 8px;
+  translate: 0 -200%;
+}
+.pular:focus { translate: 0 0; }
+
+.aviso-servidor { position: fixed; z-index: 90; inset: auto 1rem 1rem; padding: 1rem; background: var(--linho); color: var(--carvao); border-radius: 10px; }
+
+/* O que aparece com 3D ligado, com toque e sem 3D */
+html:not(.com-3d) .so-3d { display: none; }
+html:not(.pode-3d) .so-toque { display: none; }
+html.com-3d .so-quadro, html.com-3d .quadro { display: none; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.7rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--vermelho);
+  color: #fff;
+  font-weight: 560;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s, scale 0.25s var(--chega), box-shadow 0.25s;
+}
+.botao:hover { background: #c90000; }
+.botao:active { scale: 0.97; }
+.botao--linha { background: rgb(13 16 18 / 0.28); box-shadow: inset 0 0 0 1px rgb(233 228 218 / 0.42); color: var(--linho); }
+.botao--linha:hover { background: rgb(233 228 218 / 0.12); box-shadow: inset 0 0 0 1px var(--linho); }
+
+.redondo {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 16 18 / 0.28);
+  box-shadow: inset 0 0 0 1px rgb(233 228 218 / 0.3);
+  color: var(--linho);
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.redondo:hover { background: rgb(233 228 218 / 0.14); box-shadow: inset 0 0 0 1px var(--linho); }
+.redondo .icone { width: 1.3rem; height: 1.3rem; }
+
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+.pilulas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pilulas label { position: relative; cursor: pointer; }
+.pilulas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
+.pilulas span, .pilulas button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(233 228 218 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(233 228 218 / 0.24);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.pilulas label:hover span, .pilulas button:hover { background: rgb(233 228 218 / 0.18); }
+.pilulas input:checked + span, .pilulas button[aria-pressed='true'] { background: var(--linho); color: var(--carvao); }
+.pilulas input:focus-visible + span { outline: 2px solid var(--linho); outline-offset: 3px; }
+
+.secao {
+  position: relative;
+  z-index: 1;
+  background: var(--carvao);
+  padding: clamp(5rem, 11vw, 9.5rem) var(--margem);
+}
+.secao__topo { display: grid; gap: 1.25rem; margin-bottom: clamp(2.25rem, 5vw, 4.25rem); }
+.secao__topo h2 { max-width: 15em; }
+.secao__topo p { max-width: 34em; color: var(--cinza); font-size: 1.125rem; }
+
+@media (max-width: 860px) {
+  :root { --topo: 4rem; }
+  .botao { padding-inline: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
+}

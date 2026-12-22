@@ -1,0 +1,11 @@
+.trilho--contato { height: 170svh; }
+.contato { position: sticky; top: 0; display: flex; align-items: flex-end; justify-content: flex-start; min-height: 100svh; padding: calc(var(--topo) + 1rem) var(--margem) clamp(2rem, 6vh, 4rem); }
+.contato__painel { display: grid; gap: 1.35rem; justify-items: start; width: min(29rem, 100%); padding: clamp(1.5rem, 2.6vw, 2.4rem); }
+.contato__painel h2 { font-size: clamp(2.1rem, 3.3vw, 3rem); }
+.contato__destino { color: rgb(233 228 218 / 0.86); min-height: 3.1em; }
+.contato__loja { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+html:not(.com-3d) .trilho--contato { height: auto; padding-block: 3rem 4rem; }
+html:not(.com-3d) .contato { position: static; display: grid; gap: 1.75rem; min-height: 0; padding-block: 0; }
+html:not(.com-3d) .contato__painel { width: auto; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (min-width: 861px) { html:not(.com-3d) .contato { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; } }

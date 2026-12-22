@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-3d">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Todeschini: móveis planejados, muito além do planejado</title>
+  <meta name="description" content="Closets, cozinhas, quartos e salas desenhados para a sua casa. Veja um fole de acordeão virar closet, escolha a cor e peça o seu projeto.">
+  <!-- Site conceito: fora dos buscadores até a Todeschini autorizar. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d1012">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Todeschini: muito além do planejado">
+  <meta property="og:description" content="O fole do acordeão que virou closet. Escolha a cor e peça o seu projeto.">
+  <meta property="og:image" content="/3d/quadros/abertura.webp">
+  <link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/estilos/site.css">
+  <script>
+    // O 3D só entra em tela larga com WebGL. No celular ele espera o toque no botão.
+    (function () {
+      var raiz = document.documentElement, tem = false;
+      try { tem = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+      if (location.search.indexOf('sem3d') > 0) tem = false;
+      var larga = matchMedia('(min-width: 861px)').matches;
+      if (tem) raiz.className = larga ? 'com-3d' : 'sem-3d pode-3d';
+      // Dentro do preview do Vitral, leva para o servidor do projeto (npm run dev).
+      var l = location;
+      if (/^(127\.0\.0\.1|localhost)$/.test(l.hostname) && !/^51(50|51)$/.test(l.port)) {
+        fetch('http://127.0.0.1:5150/', { mode: 'no-cors' }).then(function () { l.replace('http://127.0.0.1:5150/' + l.search + l.hash); }, function () {
+          document.addEventListener('DOMContentLoaded', function () {
+            document.body.insertAdjacentHTML('afterbegin', '<p class="aviso-servidor">O servidor do projeto está parado. Rode <code>npm run dev</code> na pasta e recarregue.</p>');
+          });
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" class="so-definicoes" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="vidro-liquido" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="mapa-vidro" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="mapa"/>
+        <feDisplacementMap in="SourceGraphic" in2="mapa" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <symbol id="i-pinterest" viewBox="0 0 24 24"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-volta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-desce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-fecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol>
+      <symbol id="i-carta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h17v12h-17zM4 6.5l8 6.5 8-6.5"/></symbol>
+      <symbol id="i-fone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h3l1.5 4-2 1.6a12 12 0 0 0 6.4 6.4l1.6-2 4 1.5v3c0 1.1-.9 2-2 2A16 16 0 0 1 4 5.5c0-1.1.9-2 2-2z"/></symbol>
+      <symbol id="i-lugar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+      <symbol id="i-cubo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+      <symbol id="i-fora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h10v10M18 6L6 18"/></symbol>
+      
+    </defs>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="topo__marca" href="#inicio" aria-label="Todeschini, voltar ao início"><img src="/marca/todeschini-claro.svg" alt="Todeschini" width="157" height="33"></a>
+    <nav class="topo__nav" aria-label="Seções da página">
+      <ul>
+          <li><a href="#historia" data-secao>História</a></li>
+          <li><a href="#ambientes" data-secao>Ambientes</a></li>
+          <li><a href="#cores" data-secao>Cores</a></li>
+          <li><a href="#lancamentos" data-secao>Lançamentos</a></li>
+          <li><a href="#como-funciona" data-secao>Como funciona</a></li>
+          <li><a href="#garantia" data-secao>Garantia</a></li>
+          <li><a href="#contato" data-secao>Contato</a></li>
+      </ul>
+    </nav>
+    <a class="topo__pedido" href="https://todeschini.com.br/siga-seu-pedido2" target="_blank" rel="noopener">Siga seu pedido <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">(abre em outra aba)</span></a>
+    <button class="topo__menu redondo" type="button" aria-label="Abrir o menu" aria-haspopup="dialog" aria-controls="gaveta"><svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </header>
+
+  <dialog class="gaveta" id="gaveta" aria-label="Menu">
+    <button class="gaveta__fecha redondo" type="button" aria-label="Fechar o menu" data-fecha><svg class="icone" aria-hidden="true"><use href="#i-fecha"/></svg></button>
+    <nav aria-label="Seções da página, menu do celular">
+      <ul>
+          <li><a href="#historia" data-secao>História</a></li>
+          <li><a href="#ambientes" data-secao>Ambientes</a></li>
+          <li><a href="#cores" data-secao>Cores</a></li>
+          <li><a href="#lancamentos" data-secao>Lançamentos</a></li>
+          <li><a href="#como-funciona" data-secao>Como funciona</a></li>
+          <li><a href="#garantia" data-secao>Garantia</a></li>
+          <li><a href="#contato" data-secao>Contato</a></li>
+      </ul>
+    </nav>
+    <a class="gaveta__pedido" href="https://todeschini.com.br/siga-seu-pedido2" target="_blank" rel="noopener">Siga seu pedido <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">(abre em outra aba)</span></a>
+  </dialog>
+
+  <div class="palco" aria-hidden="true">
+    <img class="palco__reserva" src="/3d/quadros/abertura.webp" alt="" width="1600" height="1000" fetchpriority="low">
+    <canvas class="palco__tela" id="cena"></canvas>
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="trilho trilho--historia" id="inicio" data-roteiro="historia" aria-label="Do acordeão ao móvel">
+      <div class="abertura">
+        <img class="quadro" src="/3d/quadros/fole.webp" alt="Acordeão vermelho com losangos dourados, em pé numa sala escura" width="1000" height="900" fetchpriority="high" decoding="async">
+        <div class="abertura__texto">
+          <h1>Muito além do planejado</h1>
+          <p>Começamos com um acordeão. Hoje desenhamos o closet, a cozinha e a sala do jeito que você vive.</p>
+          <div class="acoes">
+            <a class="botao" href="#contato">Quero meu projeto</a>
+            <a class="botao botao--linha so-3d" href="#historia">Abrir o fole <svg class="icone" aria-hidden="true"><use href="#i-desce"/></svg></a>
+            <button class="botao botao--linha so-toque" type="button" data-experiencia="historia"><svg class="icone" aria-hidden="true"><use href="#i-cubo"/></svg> Ver em 3D</button>
+          </div>
+        </div>
+      </div>
+
+      <article class="passo" id="historia">
+        <img class="quadro" src="/3d/quadros/fole-aberto.webp" alt="O mesmo acordeão com o fole bem aberto" width="1000" height="900" loading="lazy" decoding="async">
+        <div class="passo__cartao vidro">
+          <p class="passo__ano">1939</p>
+          <h2>Começou com música</h2>
+          <p>Em Bento Gonçalves, na Serra Gaúcha, a Todeschini nasce fazendo acordeões. O segredo está no fole: ele dobra, abre e volta ao lugar.</p>
+        </div>
+      </article>
+      <article class="passo">
+        <img class="quadro" src="/3d/quadros/virada.webp" alt="O fole vermelho virando madeira a partir do centro" width="1000" height="900" loading="lazy" decoding="async">
+        <div class="passo__cartao vidro">
+          <p class="passo__ano">1971</p>
+          <h2>O fogo e a virada</h2>
+          <p>Em 13 de agosto, um incêndio atinge a fábrica. Na reconstrução, os móveis tomam o lugar dos acordeões.</p>
+        </div>
+      </article>
+      <article class="passo">
+        <img class="quadro" src="/3d/quadros/portas.webp" alt="Portas articuladas de nogueira abrindo e mostrando o closet" width="1000" height="900" loading="lazy" decoding="async">
+        <div class="passo__cartao vidro">
+          <p class="passo__ano">Hoje</p>
+          <h2>A mesma dobra, na sua casa</h2>
+          <p>A porta Lyra, de 2026, é articulada e corre por cima, sem trilho no piso. Ela abre como um fole.</p>
+        </div>
+      </article>
+      <article class="passo passo--dentro">
+        <img class="quadro" src="/3d/quadros/closet.webp" alt="Closet de nogueira e grafite com camisas, prateleiras iluminadas e gavetas" width="1000" height="900" loading="lazy" decoding="async">
+        <div class="passo__cartao vidro">
+          <h2>Pode entrar</h2>
+          <p class="so-3d">Passe o mouse e as luzes acompanham. Clique numa gaveta para ver de perto.</p>
+          <p class="so-quadro">Camisa à vista, sapato na bandeja, luz só onde você precisa.</p>
+          <button class="botao botao--linha so-3d" type="button" id="abre-gavetas" aria-pressed="false">Abrir as gavetas</button>
+          <button class="botao botao--linha so-toque" type="button" data-experiencia="historia"><svg class="icone" aria-hidden="true"><use href="#i-cubo"/></svg> Abrir em 3D</button>
+          <small>Ilustração em 3D inspirada nos sistemas Galeria e Lyra.</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="secao ambientes" id="ambientes" aria-labelledby="t-ambientes">
+      <div class="secao__topo">
+        <h2 id="t-ambientes">Um lugar para cada hora do dia</h2>
+        <ul class="ambientes__abas" aria-label="Escolha o ambiente">
+        <li><button type="button" data-ambiente="0" aria-current="true">Cozinhas</button></li>
+        <li><button type="button" data-ambiente="1">Dormitórios</button></li>
+        <li><button type="button" data-ambiente="2">Livings</button></li>
+        <li><button type="button" data-ambiente="3">Ambientes integrados</button></li>
+        <li><button type="button" data-ambiente="4">Office e corporativo</button></li>
+        </ul>
+      </div>
+      <ul class="ambientes__fila" tabindex="0" aria-label="Fotos dos ambientes, role para o lado">
+        <li class="ambiente" id="ambiente-0">
+          <figure>
+            <img src="/fotos/amb-cozinha.webp" alt="Cozinha branca e nogueira com bancada de mármore e vista para o mar" width="1180" height="670" loading="lazy" decoding="async">
+            <figcaption><strong>Cozinhas</strong><span>A bancada vira mesa, a mesa vira conversa.</span><a href="https://todeschini.com.br/ambientes/projetos-cozinhas" target="_blank" rel="noopener">Ver projetos <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">de Cozinhas no site da Todeschini (abre em outra aba)</span></a></figcaption>
+          </figure>
+        </li>
+        <li class="ambiente" id="ambiente-1">
+          <figure>
+            <img src="/fotos/amb-dormitorio.webp" alt="Quarto com parede de pedra, cama baixa e armário de portas douradas" width="1180" height="670" loading="lazy" decoding="async">
+            <figcaption><strong>Dormitórios</strong><span>Tudo guardado, e o quarto só para descansar.</span><a href="https://todeschini.com.br/ambientes/projetos-dormitorios" target="_blank" rel="noopener">Ver projetos <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">de Dormitórios no site da Todeschini (abre em outra aba)</span></a></figcaption>
+          </figure>
+        </li>
+        <li class="ambiente" id="ambiente-2">
+          <figure>
+            <img src="/fotos/amb-living.webp" alt="Sala com painel ripado claro, sofá cinza e escritório ao fundo atrás do vidro" width="1180" height="670" loading="lazy" decoding="async">
+            <figcaption><strong>Livings</strong><span>A sala que junta a TV, os livros e quem chega.</span><a href="https://todeschini.com.br/ambientes/projetos-livings" target="_blank" rel="noopener">Ver projetos <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">de Livings no site da Todeschini (abre em outra aba)</span></a></figcaption>
+          </figure>
+        </li>
+        <li class="ambiente" id="ambiente-3">
+          <figure>
+            <img src="/fotos/amb-integrados.webp" alt="Closet cor de terracota com ilha de gavetas verdes e tampo de mármore" width="1180" height="670" loading="lazy" decoding="async">
+            <figcaption><strong>Ambientes integrados</strong><span>Closet e banho no mesmo passo, sem parede no caminho.</span><a href="https://todeschini.com.br/ambientes/projetos-ambientes-integrados" target="_blank" rel="noopener">Ver projetos <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">de Ambientes integrados no site da Todeschini (abre em outra aba)</span></a></figcaption>
+          </figure>
+        </li>
+        <li class="ambiente" id="ambiente-4">
+          <figure>
+            <img src="/fotos/amb-office.webp" alt="Escritório com estante azul e porta articulada de madeira" width="1180" height="670" loading="lazy" decoding="async">
+            <figcaption><strong>Office e corporativo</strong><span>Um canto para trabalhar que não parece firma.</span><a href="https://todeschini.com.br/ambientes/projetos-office-e-corporativo" target="_blank" rel="noopener">Ver projetos <svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg><span class="so-leitor">de Office e corporativo no site da Todeschini (abre em outra aba)</span></a></figcaption>
+          </figure>
+        </li>
+      </ul>
+      <div class="ambientes__setas">
+        <button class="redondo" type="button" data-passo="-1" aria-label="Ambiente anterior"><svg class="icone" aria-hidden="true"><use href="#i-volta"/></svg></button>
+        <button class="redondo" type="button" data-passo="1" aria-label="Próximo ambiente"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </div>
+    </section>
+
+    <section class="trilho trilho--cores" id="cores" data-roteiro="cores" aria-labelledby="t-cores">
+      <div class="cores">
+        <img class="quadro" src="/3d/quadros/cores.webp" alt="Portas do closet pintadas de verde acetinado" width="1000" height="900" loading="lazy" decoding="async">
+        <div class="cores__painel vidro vidro--denso">
+          <h2 id="t-cores">LifeColors</h2>
+          <p>Escolha a cor e o acabamento. Repare na luz: cada um devolve o ambiente de um jeito.</p>
+          <div class="so-3d" data-controles="pagina"></div>
+          <button class="botao botao--linha so-toque" type="button" data-experiencia="cores"><svg class="icone" aria-hidden="true"><use href="#i-cubo"/></svg> Pintar o closet em 3D</button>
+          <a class="botao" href="#contato" data-leva-cor>Quero nesta cor</a>
+          <small>Na tela a cor é aproximada. Confirme na amostra da loja.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao lancamentos" id="lancamentos" aria-labelledby="t-lancamentos">
+      <div class="secao__topo">
+        <h2 id="t-lancamentos">O que chegou em 2026</h2>
+        <p>Portas que somem, prateleiras que parecem soltas e madeira com cor.</p>
+      </div>
+      <ul class="lancamentos__grade">
+        <li class="peca peca--lyra">
+          <figure>
+            <div class="peca__foto"><img src="/fotos/campanha-lyra.webp" alt="Quarto com a porta articulada Lyra de madeira aberta para o closet" width="1900" height="1220" loading="lazy" decoding="async"></div>
+            <figcaption><h3>Lyra</h3><p>Porta que dobra e corre por cima. O piso segue inteiro, sem trilho no caminho.</p></figcaption>
+          </figure>
+        </li>
+        <li class="peca peca--galeria">
+          <figure>
+            <div class="peca__foto"><img src="/fotos/lanc-galeria.webp" alt="Closet Galeria com fundo grafite, camisas claras e bolsa de couro" width="1133" height="1700" loading="lazy" decoding="async"></div>
+            <figcaption><h3>Galeria</h3><p>Prateleira, cabideiro e gaveta parecem soltos na parede: a estrutura fica escondida.</p></figcaption>
+          </figure>
+        </li>
+        <li class="peca peca--cover">
+          <figure>
+            <div class="peca__foto"><img src="/fotos/lanc-cover.webp" alt="Cristaleira com portas Cover, bancada verde e banquetas de palha" width="828" height="1300" loading="lazy" decoding="async"></div>
+            <figcaption><h3>Cover</h3><p>Porta de alumínio e vidro com o puxador na própria moldura.</p></figcaption>
+          </figure>
+        </li>
+        <li class="peca peca--quadra">
+          <figure>
+            <div class="peca__foto"><img src="/fotos/lanc-quadra.webp" alt="Estante escura com portas Quadra e fundo ripado" width="869" height="1300" loading="lazy" decoding="async"></div>
+            <figcaption><h3>Quadra</h3><p>Moldura reta e centro rebaixado. A sombra desenha a porta.</p></figcaption>
+          </figure>
+        </li>
+        <li class="peca peca--atria">
+          <figure>
+            <div class="peca__foto"><img src="/fotos/lanc-atria.webp" alt="Quarto com portas de correr Átria em vidro bronze" width="1500" height="1136" loading="lazy" decoding="async"></div>
+            <figcaption><h3>Átria</h3><p>Porta de correr de alumínio que separa sem fechar.</p></figcaption>
+          </figure>
+        </li>
+        <li class="peca peca--tingidas">
+          <figure>
+            <div class="peca__foto"><img src="/fotos/lanc-tingidas.webp" alt="Escritório com estante na melamina tingida Azzurra" width="1181" height="671" loading="lazy" decoding="async"></div>
+            <figcaption><h3>Melaminas tingidas</h3><p>Veio de carvalho em quatro cores: Ombra, Sfumato, Azzurra e Giardino.</p></figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="credito">Fotos oficiais da Todeschini. Campanha 2026: Roberta Gewehr.</p>
+    </section>
+
+    <section class="secao caminho" id="como-funciona" aria-labelledby="t-caminho">
+      <div class="secao__topo">
+        <h2 id="t-caminho">Da primeira conversa à última porta</h2>
+        <p>Seis dobras. Em todas você sabe o que vem depois.</p>
+      </div>
+      <ol class="caminho__dobras">
+        <li><h3>Visita</h3><p>Você vai à loja, conta como vive e o que quer guardar.</p></li>
+        <li><h3>Projeto</h3><p>O desenho nasce da planta do imóvel ou da medida tirada no local.</p></li>
+        <li><h3>Ajustes</h3><p>Você vê o projeto, pede mudanças e recebe o orçamento.</p></li>
+        <li><h3>Medidas finais</h3><p>Com o contrato assinado, a loja mede tudo de novo e você aprova o caderno do projeto.</p></li>
+        <li><h3>Fábrica</h3><p>A maioria dos móveis fica pronta em 4 dias. Itens especiais levam até 21 dias corridos.</p></li>
+        <li><h3>Montagem</h3><p>A entrega e a montagem têm data marcada com você.</p></li>
+      </ol>
+      <p class="caminho__pedido">Já comprou? O <a href="https://todeschini.com.br/siga-seu-pedido2" target="_blank" rel="noopener">Siga Seu Pedido<span class="so-leitor"> (abre em outra aba)</span></a> mostra em que etapa seus móveis estão.</p>
+    </section>
+
+    <section class="sustenta" id="sustentabilidade" aria-labelledby="t-sustenta">
+      <img class="sustenta__foto" src="/fotos/fabrica.webp" alt="Vista aérea da fábrica da Todeschini cercada de mata, em Bento Gonçalves" width="1180" height="670" loading="lazy" decoding="async">
+      <div class="sustenta__cartao vidro vidro--denso">
+        <h2 id="t-sustenta">A fábrica fica no meio do verde. E cuida dele.</h2>
+        <ul>
+          <li>Madeira de origem certificada <strong>FSC-C146450</strong></li>
+          <li>Gestão ambiental <strong>ISO 14001</strong> e qualidade <strong>ISO 9001</strong></li>
+          <li>A água usada é tratada antes de voltar</li>
+          <li>Sobra de madeira vira biocombustível</li>
+        </ul>
+        <dl>
+          <div><dt>de história</dt><dd>+85 anos</dd></div>
+          <div><dt>de fábrica</dt><dd>125 mil m²</dd></div>
+          <div><dt>colaboradores</dt><dd>+700</dd></div>
+          <div><dt>no Brasil e fora</dt><dd>+100 lojas</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="secao garantia" id="garantia" aria-labelledby="t-garantia">
+      <div class="garantia__prazos">
+        <h2 id="t-garantia">Garantia, prazo por prazo</h2>
+        <ol>
+          <li style="--parte:100%"><strong>5 anos</strong><div><h3>Módulos</h3><p>O corpo dos móveis.</p></div></li>
+          <li style="--parte:20%"><strong>1 ano</strong><div><h3>Pintura, alumínio, ferragens, puxadores e acessórios</h3><p>Também vale para complementos, eletroeletrônicos e madeira maciça.</p></div></li>
+          <li style="--parte:10%"><strong>6 meses</strong><div><h3>Lâmina natural</h3><p>Madeira de verdade, que muda com a luz.</p></div></li>
+          <li style="--parte:5%"><strong>90 dias</strong><div><h3>Espelhos e montagem</h3><p>A montagem é responsabilidade da loja onde você comprou.</p></div></li>
+        </ol>
+        <p class="credito">Prazos do manual da Todeschini. Confirme os da sua compra com a loja.</p>
+      </div>
+      <div class="garantia__duvidas">
+        <h2>Dúvidas de quem vai morar</h2>
+          <details><summary>Preciso levar as medidas prontas?</summary><p>Não. A loja trabalha com a planta do imóvel ou mede no local. Antes de fabricar, tudo é medido de novo.</p></details>
+          <details><summary>Quando posso usar os móveis?</summary><p>Espere 24 horas depois da montagem para guardar suas coisas.</p></details>
+          <details><summary>Quanto peso a gaveta aguenta?</summary><p>Depende da largura: até 55 cm, 6 kg. De 60 a 80 cm, 8 kg. Acima de 80 e até 100 cm, 10 kg. De 110 a 120 cm, 16 kg.</p></details>
+          <details><summary>E o cabideiro?</summary><p>De 30 a 80 cm, 8 kg. Acima de 80 e até 90 cm, 10 kg. De 100 a 120 cm, 14 kg.</p></details>
+          <details><summary>Como limpo cada acabamento?</summary><p>Alto brilho: pano seco e macio, com cera de silicone a cada 90 dias. Acetinado: pano úmido com sabão neutro. Lâmina natural: pano quase seco e longe do sol. Nada de álcool nem esponja áspera.</p></details>
+          <details><summary>O que preciso guardar para usar a garantia?</summary><p>A nota fiscal ou o contrato. Os prazos acima valem para compras feitas desde 1º de janeiro de 2022.</p></details>
+      </div>
+    </section>
+
+    <section class="trilho trilho--contato" id="contato" data-roteiro="contato" aria-labelledby="t-contato">
+      <div class="contato">
+        <img class="quadro" src="/3d/quadros/contato.webp" alt="O closet pronto, com todas as luzes acesas" width="1000" height="900" loading="lazy" decoding="async">
+        <div class="contato__painel vidro vidro--denso">
+          <h2 id="t-contato">Conte o que você quer guardar</h2>
+          <fieldset class="pilulas">
+            <legend class="so-leitor">Assunto da conversa</legend>
+            <label><input type="radio" name="assunto" value="projeto" checked><span>Quero um projeto</span></label>
+            <label><input type="radio" name="assunto" value="arquiteto"><span>Sou arquiteto(a)</span></label>
+            <label><input type="radio" name="assunto" value="cliente"><span>Já sou cliente</span></label>
+          </fieldset>
+          <p class="contato__destino" aria-live="polite">Vai para o WhatsApp da Todeschini. Complete o ambiente e a cidade antes de enviar.</p>
+          <div class="acoes">
+            <a class="botao" id="abre-whatsapp" href="https://wa.me/555421028321" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg> Abrir o WhatsApp<span class="so-leitor"> (abre em outra aba)</span></a>
+            <a class="redondo" id="abre-email" href="mailto:sac@todeschinisa.com.br" aria-label="Mandar e-mail" title="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-carta"/></svg></a>
+            <a class="redondo" href="tel:08009790210" aria-label="Ligar para o SAC, 0800 979 0210" title="0800 979 0210"><svg class="icone" aria-hidden="true"><use href="#i-fone"/></svg></a>
+          </div>
+          <a class="contato__loja" href="https://todeschini.com.br/onde-encontrar" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-lugar"/></svg> Achar a loja mais perto<span class="so-leitor"> (abre em outra aba)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__colunas">
+      <div>
+        <img src="/marca/todeschini-claro.svg" alt="Todeschini" width="190" height="40" loading="lazy">
+        <address>Alameda Todeschini, 370, Bairro Verona<br>Bento Gonçalves, RS, 95700-834</address>
+        <ul class="rodape__redes">
+          <li><a class="redondo" href="https://www.instagram.com/todeschinioficial" target="_blank" rel="noopener" aria-label="Instagram da Todeschini (abre em outra aba)" title="Instagram"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a class="redondo" href="https://www.facebook.com/Todeschinioficial" target="_blank" rel="noopener" aria-label="Facebook da Todeschini (abre em outra aba)" title="Facebook"><svg class="icone" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a class="redondo" href="https://br.pinterest.com/todeschinioficial" target="_blank" rel="noopener" aria-label="Pinterest da Todeschini (abre em outra aba)" title="Pinterest"><svg class="icone" aria-hidden="true"><use href="#i-pinterest"/></svg></a></li>
+          <li><a class="redondo" href="https://www.youtube.com/c/TodeschiniTV" target="_blank" rel="noopener" aria-label="YouTube da Todeschini (abre em outra aba)" title="YouTube"><svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+          <li><a class="redondo" href="https://www.linkedin.com/company/todeschini" target="_blank" rel="noopener" aria-label="LinkedIn da Todeschini (abre em outra aba)" title="LinkedIn"><svg class="icone" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        </ul>
+      </div>
+      <nav aria-label="Rodapé, nesta página">
+        <h2>Nesta página</h2>
+        <ul>
+          <li><a href="#historia">História</a></li>
+          <li><a href="#ambientes">Ambientes</a></li>
+          <li><a href="#cores">Cores</a></li>
+          <li><a href="#lancamentos">Lançamentos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#garantia">Garantia</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Rodapé, atendimento">
+        <h2>Atendimento</h2>
+        <ul>
+          <li><a href="https://todeschini.com.br/onde-encontrar" target="_blank" rel="noopener">Achar uma loja</a></li>
+          <li><a href="https://todeschini.com.br/siga-seu-pedido2" target="_blank" rel="noopener">Siga seu pedido</a></li>
+          <li><a href="https://seuprojeto.todeschini.com.br/jornada/" target="_blank" rel="noopener">Comece sua jornada</a></li>
+          <li><a href="tel:08009790210">SAC 0800 979 0210</a></li>
+          <li><a href="tel:+555421028100">(54) 2102-8100</a></li>
+          <li><a href="https://todeschini.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a></li>
+        </ul>
+        <p>Segunda a sexta, das 9h30 às 12h e das 13h30 às 16h.</p>
+      </nav>
+    </div>
+    <p class="rodape__aviso">Site conceito, sem vínculo oficial. Marca e fotos pertencem à Todeschini. O closet em 3D é uma ilustração.</p>
+  </footer>
+
+  <dialog class="experiencia" id="experiencia" aria-label="Closet em 3D">
+    <div class="experiencia__tela">
+      <canvas aria-label="Closet em 3D. Arraste para os lados para abrir as portas."></canvas>
+      <p class="experiencia__estado" role="status">Montando o closet…</p>
+      <button class="experiencia__fecha redondo" type="button" aria-label="Fechar o 3D" data-fecha><svg class="icone" aria-hidden="true"><use href="#i-fecha"/></svg></button>
+    </div>
+    <div class="experiencia__painel">
+      <div class="pilulas" role="group" aria-label="O que ver">
+        <button type="button" data-modo="historia" aria-pressed="true">Do fole ao closet</button>
+        <button type="button" data-modo="cores" aria-pressed="false">Cores</button>
+      </div>
+      <div data-painel="historia">
+        <label for="ponto-fole">Arraste para abrir</label>
+        <input id="ponto-fole" type="range" min="0" max="100" value="0" step="1">
+        <p>Com as portas abertas, toque numa gaveta. As luzes seguem o seu dedo.</p>
+      </div>
+      <div data-painel="cores" hidden><div data-controles="toque"></div></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

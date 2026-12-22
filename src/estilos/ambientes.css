@@ -1,0 +1,39 @@
+.ambientes { padding-inline: 0; overflow: clip; }
+.ambientes .secao__topo { padding-inline: var(--margem); }
+.ambientes__abas { display: flex; flex-wrap: wrap; gap: 0.35rem clamp(1rem, 2.4vw, 2.2rem); }
+.ambientes__abas button { min-height: 2.75rem; padding: 0.2rem 0; border: 0; background: none; color: var(--cinza); font-size: 1.0625rem; cursor: pointer; transition: color 0.25s; }
+.ambientes__abas button:hover { color: var(--linho); }
+.ambientes__abas button[aria-current] { color: var(--linho); box-shadow: inset 0 -1px 0 var(--linho); }
+
+/* Uma foto grande no centro e as vizinhas entrando pelos lados. */
+.ambientes__fila {
+  --largura: min(66vw, 118svh);
+  display: flex;
+  gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  padding-inline: calc((100vw - var(--largura)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ambientes__fila::-webkit-scrollbar { display: none; }
+.ambientes__fila:focus-visible { outline-offset: -4px; }
+.ambiente { flex: 0 0 var(--largura); scroll-snap-align: center; opacity: 0.34; transition: opacity 0.6s; }
+.ambiente.no-centro { opacity: 1; }
+.ambiente img { width: 100%; aspect-ratio: 1180 / 670; object-fit: cover; border-radius: 4px; }
+.ambiente figcaption { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 0.4rem 1.75rem; padding-top: 1.2rem; transition: opacity 0.4s; }
+.ambiente:not(.no-centro) figcaption { opacity: 0; visibility: hidden; }
+.ambiente strong { font: 420 clamp(1.7rem, 2.6vw, 2.5rem)/1 var(--titulo); letter-spacing: -0.01em; }
+.ambiente span { color: var(--cinza); }
+.ambiente figcaption a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; text-underline-offset: 0.3em; text-decoration-thickness: 1px; white-space: nowrap; }
+.ambientes__setas { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
+
+@media (max-width: 860px) {
+  .ambientes__fila { --largura: 84vw; }
+  .ambiente img { aspect-ratio: 4 / 5; }
+  .ambiente figcaption { grid-template-columns: 1fr; gap: 0.35rem; }
+  .ambientes__abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margem) * -1); padding-inline: var(--margem); }
+  .ambientes__abas button { white-space: nowrap; }
+}
+.ambientes__setas button:disabled { opacity: 0.3; cursor: default; }
+.ambiente:not(.no-centro) { cursor: pointer; }
